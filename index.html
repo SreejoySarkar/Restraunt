@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rolls - We Are The Rolls Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D97706',
+                        secondary: '#92400E',
+                        accent: '#FCD34D',
+                        warm: '#FEF3C7',
+                        dark: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            min-height: 100vh;
+        }
+        
+        .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://i.ibb.co/Mxjk0hqL/Chat-GPT-Image-Aug-17-2026-11-26-57-AM.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            min-height: 100vh;
+            background-repeat: no-repeat;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                background-position: center 30%;
+                background-size: cover;
+                min-height: 100vh;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-section {
+                background-position: center 25%;
+                background-size: cover;
+                min-height: 100vh;
+            }
+        }
+        
+        .menu-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .menu-card img {
+            transition: transform 0.4s ease;
+        }
+        
+        .menu-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 30px rgba(37, 211, 102, 0.6);
+            }
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #D97706, #FCD34D);
+            border-radius: 2px;
+        }
+        
+        .review-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);
+            border-left: 4px solid #D97706;
+        }
+        
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 3000;
+            overflow-y: auto;
+        }
+        
+        .admin-panel.active {
+            display: block;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 4000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+            z-index: 4001;
+            position: relative;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .image-container {
+            overflow: hidden;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #D97706;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, #D97706 0%, #92400E 100%);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #D97706 0%, #92400E 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.4);
+        }
+        
+        .testimonial-stars {
+            color: #FCD34D;
+        }
+        
+        .admin-sidebar {
+            background: linear-gradient(180deg, #1F2937 0%, #111827 100%);
+        }
+        
+        .admin-nav-item {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .admin-nav-item:hover,
+        .admin-nav-item.active {
+            background: rgba(217, 119, 6, 0.1);
+            border-left-color: #D97706;
+        }
+        
+        .table-row:hover {
+            background: rgba(217, 119, 6, 0.05);
+        }
+        
+        .input-field {
+            border: 2px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: #D97706;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center">
+                        <span class="text-white font-heading font-bold text-xl">R</span>
+                    </div>
+                    <div>
+                        <h1 class="font-heading text-2xl font-bold text-dark">The Rolls</h1>
+                        <p class="text-xs text-gray-600">We Are The Rolls Specialist</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-dark font-medium hover:text-primary">Home</a>
+                    <a href="#about" class="nav-link text-dark font-medium hover:text-primary">About</a>
+                    <a href="#" onclick="showMenuModal()" class="nav-link text-dark font-medium hover:text-primary">Menu</a>
+                    <a href="#reviews" class="nav-link text-dark font-medium hover:text-primary">Reviews</a>
+                    <a href="#contact" class="nav-link text-dark font-medium hover:text-primary">Contact</a>
+                    <button onclick="showAdminLogin()" class="text-sm font-semibold text-gray-700 hover:text-primary bg-gray-100 hover:bg-primary/10 px-3 py-1.5 rounded-lg transition">
+                        Admin
+                    </button>
+                </div>
+                
+                <button class="md:hidden text-dark" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#home" class="text-dark font-medium hover:text-primary">Home</a>
+                    <a href="#about" class="text-dark font-medium hover:text-primary">About</a>
+                    <a href="#" onclick="showMenuModal(); toggleMobileMenu()" class="text-dark font-medium hover:text-primary">Menu</a>
+                    <a href="#reviews" class="text-dark font-medium hover:text-primary">Reviews</a>
+                    <a href="#contact" class="text-dark font-medium hover:text-primary">Contact</a>
+                    <button onclick="showAdminLogin(); toggleMobileMenu()" class="text-left text-sm font-semibold text-gray-700 bg-gray-100 px-3 py-2 rounded-lg w-fit">
+                        Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center justify-center">
+        <div class="text-center text-white px-4 py-8">
+            <h1 class="font-heading text-4xl sm:text-5xl md:text-7xl font-bold mb-3 sm:mb-4">The Rolls</h1>
+            <p class="text-base sm:text-xl md:text-2xl mb-6 sm:mb-8 font-light">We Are The Rolls Specialist</p>
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+                <a href="#" onclick="showMenuModal()" class="btn-primary px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold text-white text-sm sm:text-base">
+                    <i class="fas fa-utensils mr-2"></i>View Full Menu
+                </a>
+                <a href="https://www.swiggy.com/menu/472435?source=sharing" target="_blank" class="bg-white text-dark px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-gray-100 transition text-sm sm:text-base">
+                    <i class="fas fa-motorcycle mr-2"></i>Order on Swiggy
+                </a>
+                <a href="https://zomato.onelink.me/xqzv/3qo32x6z" target="_blank" id="heroZomato" class="bg-red-600 text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-red-700 transition text-sm sm:text-base">
+                    <i class="fas fa-utensils mr-2"></i>Order on Zomato
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl font-bold text-dark mb-4 section-title">About Us</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-8" id="aboutSubtitle">Serving the best rolls in Hindmotor since 2022</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="font-heading text-3xl font-bold text-dark" id="aboutTitle">4 Years of Excellence</h3>
+                    <p class="text-gray-600 leading-relaxed" id="aboutPara1">
+                        Welcome to <strong>The Rolls</strong>, Hindmotor's premier destination for authentic, delicious rolls. 
+                        Owned by <strong>Sreejoy</strong>, we've been serving the community with passion and dedication for 4 years.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed" id="aboutPara2">
+                        Our distinctive fact? <strong>Best rolls in the area, with genuine customer reviews written by customers at the restaurant.</strong>
+                        Every roll is made with fresh ingredients and love, ensuring you get the best taste experience every time.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="bg-white p-4 rounded-xl shadow-md">
+                            <div class="text-3xl font-bold text-primary" id="aboutYearsStat">4+</div>
+                            <div class="text-sm text-gray-600">Years in Business</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-md">
+                            <div class="text-3xl font-bold text-primary">100%</div>
+                            <div class="text-sm text-gray-600">Fresh Ingredients</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-md">
+                            <div class="text-3xl font-bold text-primary">500+</div>
+                            <div class="text-sm text-gray-600">Happy Customers</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-md">
+                            <div class="text-3xl font-bold text-primary">5★</div>
+                            <div class="text-sm text-gray-600">Customer Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://i.ibb.co/KxM93wN6/1000198212.jpg" alt="Cheesy Chicken Roll" class="rounded-2xl shadow-lg w-full h-48 object-cover">
+                    <img src="https://i.ibb.co/6cqHB7Hc/1000198209.jpg" alt="Cheesy Fish Roll" class="rounded-2xl shadow-lg w-full h-48 object-cover mt-8">
+                    <img src="https://i.ibb.co/XZCKYH50/1000198215.jpg" alt="Jumbo Egg Roll" class="rounded-2xl shadow-lg w-full h-48 object-cover">
+                    <img src="https://i.ibb.co/1tGcdqnT/1000198218.jpg" alt="Green Chicken Roll" class="rounded-2xl shadow-lg w-full h-48 object-cover mt-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Menu Section -->
+    <section class="py-20 bg-gradient-to-br from-warm to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl font-bold text-dark mb-4 section-title">Our Specialties</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-8">Handcrafted rolls made with love and the finest ingredients</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-6" id="featuredMenu">
+                <!-- Menu items will be loaded here -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <button onclick="showMenuModal()" class="btn-primary px-8 py-4 rounded-full font-semibold text-white">
+                    <i class="fas fa-list mr-2"></i>View Full Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl font-bold text-dark mb-4 section-title">Customer Reviews</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-8">Genuine reviews from our valued customers</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8" id="reviewsContainer">
+                <!-- Reviews will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-dark to-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl font-bold mb-4 section-title" style="color: #FCD34D;">Contact Us</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto mt-8">Visit us or get in touch</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-white/10 rounded-2xl backdrop-blur-sm">
+                    <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Location</h3>
+                    <p class="text-gray-300" id="contactLocation">Hindmotor, Hooghly</p>
+                    <a href="https://maps.app.goo.gl/K4u7te89TKCpcmRz7?g_st=aw" target="_blank" id="contactGmap" class="inline-block mt-3 text-primary hover:text-accent transition">
+                        <i class="fas fa-directions mr-2"></i>Get Directions
+                    </a>
+                </div>
+                
+                <div class="text-center p-8 bg-white/10 rounded-2xl backdrop-blur-sm">
+                    <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Hours</h3>
+                    <p class="text-gray-300" id="contactHours">4pm - 10pm</p>
+                    <p class="text-gray-300 text-sm">Daily</p>
+                </div>
+                
+                <div class="text-center p-8 bg-white/10 rounded-2xl backdrop-blur-sm">
+                    <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Contact</h3>
+                    <a href="tel:8777474920" class="text-gray-300 hover:text-primary transition block">8777474920</a>
+                    <a href="mailto:sreejoysarkar78@gmail.com" class="text-gray-300 hover:text-primary transition block mt-2">
+                        <i class="fas fa-envelope mr-2"></i>sreejoysarkar78@gmail.com
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://youtu.be/bb5c2g_nvhk?si=OCL2XLUf3BOHCPww" target="_blank" id="footerYoutube" class="inline-flex items-center bg-red-600 hover:bg-red-700 px-6 py-3 rounded-full font-semibold transition">
+                        <i class="fab fa-youtube mr-2"></i>Watch Our Video
+                    </a>
+                    <a href="https://maps.app.goo.gl/K4u7te89TKCpcmRz7?g_st=aw" target="_blank" id="footerGmap" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-full font-semibold transition">
+                        <i class="fas fa-map-marked-alt mr-2"></i>View on Maps
+                    </a>
+                    <a href="https://zomato.onelink.me/xqzv/3qo32x6z" target="_blank" id="footerZomato" class="inline-flex items-center bg-red-500 hover:bg-red-600 px-6 py-3 rounded-full font-semibold transition">
+                        <i class="fas fa-utensils mr-2"></i>Zomato
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center">
+                    <span class="text-white font-heading font-bold text-lg">R</span>
+                </div>
+                <span class="font-heading text-xl font-bold">The Rolls</span>
+            </div>
+            <p class="text-gray-400 text-sm">&copy; 2026 The Rolls. All rights reserved.</p>
+            <p class="text-gray-500 text-xs mt-2">Made with ❤️ in Hindmotor</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/918777474920" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </a>
+    
+    <!-- Back to Admin Button (only shows after preview) -->
+    <button id="backToAdminBtn" onclick="returnToAdmin()" class="fixed bottom-30 right-30 w-16 h-16 bg-gray-800 hover:bg-gray-900 rounded-full shadow-lg z-999 hidden items-center justify-center transition transform hover:scale-110">
+        <i class="fas fa-arrow-left text-white text-xl"></i>
+    </button>
+
+    <!-- Menu Modal -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content w-full max-w-6xl mx-4">
+            <div class="bg-gradient-to-br from-primary to-secondary p-6 rounded-t-20">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="font-heading text-3xl font-bold text-white">Our Menu</h2>
+                        <p class="text-white/80">Fresh & Delicious Rolls</p>
+                    </div>
+                    <button onclick="closeMenuModal()" class="text-white hover:text-gray-200 transition">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6 bg-white">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="fullMenuContainer">
+                    <!-- Full menu items will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content w-full max-w-md mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-heading text-2xl font-bold text-dark">Admin Login</h2>
+                <button onclick="closeAdminLogin()" class="text-gray-500 hover:text-dark transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="adminPassword" class="input-field w-full px-4 py-3 rounded-lg" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel min-h-screen bg-gray-100">
+        <div class="flex">
+            <!-- Sidebar -->
+            <div class="admin-sidebar w-64 min-h-screen fixed">
+                <div class="p-6">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">R</span>
+                        </div>
+                        <span class="text-white font-heading font-bold text-xl">Admin Panel</span>
+                    </div>
+                    
+                    <nav class="space-y-2">
+                        <button onclick="showAdminSection('dashboard')" class="admin-nav-item w-full text-left px-4 py-3 text-white rounded-lg active" id="nav-dashboard">
+                            <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
+                        </button>
+                        <button onclick="showAdminSection('menu')" class="admin-nav-item w-full text-left px-4 py-3 text-white rounded-lg" id="nav-menu">
+                            <i class="fas fa-utensils mr-3"></i>Menu Items
+                        </button>
+                        <button onclick="showAdminSection('reviews')" class="admin-nav-item w-full text-left px-4 py-3 text-white rounded-lg" id="nav-reviews">
+                            <i class="fas fa-star mr-3"></i>Reviews
+                        </button>
+                        <button onclick="showAdminSection('business')" class="admin-nav-item w-full text-left px-4 py-3 text-white rounded-lg" id="nav-business">
+                            <i class="fas fa-store mr-3"></i>Business Info
+                        </button>
+                        <button onclick="previewPublicSite()" class="admin-nav-item w-full text-left px-4 py-3 text-green-400 rounded-lg mt-4">
+                            <i class="fas fa-eye mr-3"></i>Preview Public Site
+                        </button>
+                        <button onclick="logoutAdmin()" class="admin-nav-item w-full text-left px-4 py-3 text-red-400 rounded-lg mt-4">
+                            <i class="fas fa-sign-out-alt mr-3"></i>Logout
+                        </button>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="ml-64 flex-1 p-8">
+                <!-- Dashboard Section -->
+                <div id="admin-dashboard" class="admin-section">
+                    <h1 class="font-heading text-3xl font-bold text-dark mb-8">Dashboard</h1>
+                    
+                    <div class="grid md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Menu Items</p>
+                                    <p class="text-3xl font-bold text-primary" id="dashMenuCount">0</p>
+                                </div>
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-utensils text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Reviews</p>
+                                    <p class="text-3xl font-bold text-green-600" id="dashReviewsCount">0</p>
+                                </div>
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-star text-green-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Price Range</p>
+                                    <p class="text-xl font-bold text-blue-600" id="dashPriceRange">₹0-₹0</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-rupee-sign text-blue-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Years Active</p>
+                                    <p class="text-3xl font-bold text-purple-600" id="dashYears">4</p>
+                                </div>
+                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-calendar text-purple-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-heading text-xl font-bold text-dark mb-4">Quick Actions</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <button onclick="showAdminSection('menu'); setTimeout(() => showAddMenuItem(), 100)" class="p-4 bg-primary/10 rounded-lg hover:bg-primary/20 transition">
+                                <i class="fas fa-plus text-primary mb-2"></i>
+                                <p class="font-medium text-dark">Add Menu Item</p>
+                            </button>
+                            <button onclick="showAdminSection('reviews'); setTimeout(() => showAddReview(), 100)" class="p-4 bg-green-100 rounded-lg hover:bg-green-200 transition">
+                                <i class="fas fa-plus text-green-600 mb-2"></i>
+                                <p class="font-medium text-dark">Add Review</p>
+                            </button>
+                            <button onclick="showAdminSection('business')" class="p-4 bg-blue-100 rounded-lg hover:bg-blue-200 transition">
+                                <i class="fas fa-edit text-blue-600 mb-2"></i>
+                                <p class="font-medium text-dark">Edit Business Info</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Management Section -->
+                <div id="admin-menu" class="admin-section hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="font-heading text-3xl font-bold text-dark">Menu Management</h1>
+                        <button onclick="showAddMenuItem()" class="btn-primary px-6 py-3 rounded-lg text-white font-semibold">
+                            <i class="fas fa-plus mr-2"></i>Add Item
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Image</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Name</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Price</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminMenuTable">
+                                <!-- Menu items will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Reviews Management Section -->
+                <div id="admin-reviews" class="admin-section hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="font-heading text-3xl font-bold text-dark">Reviews Management</h1>
+                        <button onclick="showAddReview()" class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg text-white font-semibold transition">
+                            <i class="fas fa-plus mr-2"></i>Add Review
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Customer</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Rating</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Review</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminReviewsTable">
+                                <!-- Reviews will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Business Info Section -->
+                <div id="admin-business" class="admin-section hidden">
+                    <h1 class="font-heading text-3xl font-bold text-dark mb-8">Business Information</h1>
+                    
+                    <div class="bg-white rounded-xl shadow-md p-8">
+                        <form id="businessForm" onsubmit="updateBusinessInfo(event)">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Business Name</label>
+                                    <input type="text" id="bizName" class="input-field w-full px-4 py-3 rounded-lg" value="The Rolls">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Tagline</label>
+                                    <input type="text" id="bizTagline" class="input-field w-full px-4 py-3 rounded-lg" value="We Are The Rolls Specialist">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Owner Name</label>
+                                    <input type="text" id="bizOwner" class="input-field w-full px-4 py-3 rounded-lg" value="Sreejoy">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input type="text" id="bizPhone" class="input-field w-full px-4 py-3 rounded-lg" value="8777474920">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" id="bizEmail" class="input-field w-full px-4 py-3 rounded-lg" value="sreejoysarkar78@gmail.com">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                                    <input type="text" id="bizLocation" class="input-field w-full px-4 py-3 rounded-lg" value="Hindmotor, Hooghly">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Hours</label>
+                                    <input type="text" id="bizHours" class="input-field w-full px-4 py-3 rounded-lg" value="4pm-10pm">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Years in Business</label>
+                                    <input type="number" id="bizYears" class="input-field w-full px-4 py-3 rounded-lg" value="4">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Google Maps Link</label>
+                                    <input type="url" id="bizGmap" class="input-field w-full px-4 py-3 rounded-lg" value="https://maps.app.goo.gl/K4u7te89TKCpcmRz7?g_st=aw">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Zomato Link</label>
+                                    <input type="url" id="bizZomato" class="input-field w-full px-4 py-3 rounded-lg" value="https://zomato.onelink.me/xqzv/3qo32x6z">
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 border-t pt-6">
+                                <h4 class="font-heading text-xl font-bold text-dark mb-4">About Us Section</h4>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">About Title</label>
+                                        <input type="text" id="bizAboutTitle" class="input-field w-full px-4 py-3 rounded-lg" value="4 Years of Excellence" placeholder="e.g., 4 Years of Excellence">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">About Subtitle</label>
+                                        <input type="text" id="bizAboutSubtitle" class="input-field w-full px-4 py-3 rounded-lg" value="Serving the best rolls in Hindmotor since 2022" placeholder="e.g., Serving the best rolls...">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">First Paragraph</label>
+                                        <textarea id="bizAboutPara1" class="input-field w-full px-4 py-3 rounded-lg" rows="3" placeholder="Welcome to The Rolls...">Welcome to The Rolls, Hindmotor's premier destination for authentic, delicious rolls. Owned by Sreejoy, we've been serving the community with passion and dedication for 4 years.</textarea>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Second Paragraph</label>
+                                        <textarea id="bizAboutPara2" class="input-field w-full px-4 py-3 rounded-lg" rows="3" placeholder="Our distinctive fact...">Our distinctive fact? Best rolls in the area, with genuine customer reviews written by customers at the restaurant. Every roll is made with fresh ingredients and love, ensuring you get the best taste experience every time.</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <button type="submit" class="btn-primary px-8 py-3 rounded-lg text-white font-semibold">
+                                    <i class="fas fa-save mr-2"></i>Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Menu Item Modal -->
+    <div id="menuItemModal" class="modal">
+        <div class="modal-content w-full max-w-lg mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-heading text-2xl font-bold text-dark" id="menuItemModalTitle">Add Menu Item</h2>
+                <button onclick="closeMenuItemModal()" class="text-gray-500 hover:text-dark transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="menuItemForm" onsubmit="handleMenuItemSubmit(event)">
+                <input type="hidden" id="menuItemId">
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Item Name</label>
+                    <input type="text" id="menuItemName" class="input-field w-full px-4 py-3 rounded-lg" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Price (₹)</label>
+                    <input type="number" id="menuItemPrice" class="input-field w-full px-4 py-3 rounded-lg" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Image URL</label>
+                    <input type="url" id="menuItemImage" class="input-field w-full px-4 py-3 rounded-lg" required>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button type="submit" class="btn-primary flex-1 py-3 rounded-lg text-white font-semibold">
+                        <i class="fas fa-save mr-2"></i>Save
+                    </button>
+                    <button type="button" onclick="closeMenuItemModal()" class="bg-gray-200 hover:bg-gray-300 flex-1 py-3 rounded-lg text-dark font-semibold transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content w-full max-w-lg mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-heading text-2xl font-bold text-dark" id="reviewModalTitle">Add Review</h2>
+                <button onclick="closeReviewModal()" class="text-gray-500 hover:text-dark transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
+                <input type="hidden" id="reviewId">
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Customer Name</label>
+                    <input type="text" id="reviewCustomer" class="input-field w-full px-4 py-3 rounded-lg" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Rating</label>
+                    <select id="reviewRating" class="input-field w-full px-4 py-3 rounded-lg" required>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Review Text</label>
+                    <textarea id="reviewText" class="input-field w-full px-4 py-3 rounded-lg" rows="4" required></textarea>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 flex-1 py-3 rounded-lg text-white font-semibold transition">
+                        <i class="fas fa-save mr-2"></i>Save
+                    </button>
+                    <button type="button" onclick="closeReviewModal()" class="bg-gray-200 hover:bg-gray-300 flex-1 py-3 rounded-lg text-dark font-semibold transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Default Data
+        const defaultMenuItems = [
+            { id: 1, name: 'Cheesy Chicken Roll', price: 149, image: 'https://i.ibb.co/KxM93wN6/1000198212.jpg' },
+            { id: 2, name: 'Cheesy Fish Roll', price: 199, image: 'https://i.ibb.co/6cqHB7Hc/1000198209.jpg' },
+            { id: 3, name: 'Jumbo Egg Roll', price: 89, image: 'https://i.ibb.co/XZCKYH50/1000198215.jpg' },
+            { id: 4, name: 'Green Chicken Roll', price: 139, image: 'https://i.ibb.co/1tGcdqnT/1000198218.jpg' },
+            { id: 5, name: 'Chilli Chicken Roll', price: 139, image: 'https://i.ibb.co/BHWLzSX4/1000198221.jpg' }
+        ];
+
+        const defaultReviews = [
+            { id: 1, customer: 'Rahul Das', rating: 5, text: 'Best rolls I have ever had! The cheesy chicken roll is absolutely delicious. Will definitely come back!' },
+            { id: 2, customer: 'Priya Sharma', rating: 5, text: 'Amazing taste and quality. The fish roll is a must-try. Highly recommended!' },
+            { id: 3, customer: 'Amit Kumar', rating: 5, text: 'Great food at reasonable prices. The owner is very friendly. Love this place!' }
+        ];
+
+        const defaultBusinessInfo = {
+            name: 'The Rolls',
+            tagline: 'We Are The Rolls Specialist',
+            owner: 'Sreejoy',
+            phone: '8777474920',
+            email: 'sreejoysarkar78@gmail.com',
+            location: 'Hindmotor, Hooghly',
+            hours: '4pm-10pm',
+            years: 4,
+            gmap: 'https://maps.app.goo.gl/K4u7te89TKCpcmRz7?g_st=aw',
+            zomato: 'https://zomato.onelink.me/xqzv/3qo32x6z',
+            aboutTitle: '4 Years of Excellence',
+            aboutSubtitle: 'Serving the best rolls in Hindmotor since 2022',
+            aboutPara1: 'Welcome to The Rolls, Hindmotor\'s premier destination for authentic, delicious rolls. Owned by Sreejoy, we\'ve been serving the community with passion and dedication for 4 years.',
+            aboutPara2: 'Our distinctive fact? Best rolls in the area, with genuine customer reviews written by customers at the restaurant. Every roll is made with fresh ingredients and love, ensuring you get the best taste experience every time.'
+        };
+
+        // Initialize Data from LocalStorage or Use Defaults
+        function initData() {
+            if (!localStorage.getItem('menuItems')) {
+                localStorage.setItem('menuItems', JSON.stringify(defaultMenuItems));
+            }
+            if (!localStorage.getItem('reviews')) {
+                localStorage.setItem('reviews', JSON.stringify(defaultReviews));
+            }
+            if (!localStorage.getItem('businessInfo')) {
+                localStorage.setItem('businessInfo', JSON.stringify(defaultBusinessInfo));
+            }
+        }
+
+        // Get Data from LocalStorage
+        function getMenuItems() {
+            return JSON.parse(localStorage.getItem('menuItems')) || defaultMenuItems;
+        }
+
+        function getReviews() {
+            return JSON.parse(localStorage.getItem('reviews')) || defaultReviews;
+        }
+
+        function getBusinessInfo() {
+            return JSON.parse(localStorage.getItem('businessInfo')) || defaultBusinessInfo;
+        }
+
+        // Save Data to LocalStorage
+        function saveMenuItems(items) {
+            localStorage.setItem('menuItems', JSON.stringify(items));
+        }
+
+        function saveReviews(reviews) {
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+        }
+
+        function saveBusinessInfo(info) {
+            localStorage.setItem('businessInfo', JSON.stringify(info));
+        }
+
+        // Render Functions
+        function renderFeaturedMenu() {
+            const menuItems = getMenuItems();
+            const container = document.getElementById('featuredMenu');
+            container.innerHTML = menuItems.map(item => `
+                <div class="menu-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="image-container h-48">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-lg font-bold text-dark mb-2">${item.name}</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="price-tag text-white px-4 py-2 rounded-full font-bold">₹${item.price}</span>
+                            <button onclick="showMenuModal()" class="text-primary hover:text-secondary transition">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFullMenu() {
+            const menuItems = getMenuItems();
+            const container = document.getElementById('fullMenuContainer');
+            container.innerHTML = menuItems.map(item => `
+                <div class="menu-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="image-container h-56">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl font-bold text-dark mb-3">${item.name}</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="price-tag text-white px-5 py-2 rounded-full font-bold text-lg">₹${item.price}</span>
+                            <a href="https://wa.me/918777474920?text=I want to order ${item.name}" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold transition">
+                                <i class="fab fa-whatsapp mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderReviews() {
+            const reviews = getReviews();
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = reviews.map(review => `
+                <div class="review-card p-8 rounded-2xl shadow-lg">
+                    <div class="testimonial-stars mb-4">
+                        ${'<i class="fas fa-star"></i>'.repeat(review.rating)}
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"${review.text}"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-primary font-bold text-lg">${review.customer.charAt(0)}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark">${review.customer}</h4>
+                            <p class="text-sm text-gray-500">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminMenuTable() {
+            const menuItems = getMenuItems();
+            const tbody = document.getElementById('adminMenuTable');
+            tbody.innerHTML = menuItems.map(item => `
+                <tr class="table-row border-b border-gray-100">
+                    <td class="px-6 py-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                    </td>
+                    <td class="px-6 py-4 font-medium text-dark">${item.name}</td>
+                    <td class="px-6 py-4 text-primary font-bold">₹${item.price}</td>
+                    <td class="px-6 py-4">
+                        <button onclick="editMenuItem(${item.id})" class="text-blue-600 hover:text-blue-800 mr-3">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteMenuItem(${item.id})" class="text-red-600 hover:text-red-800">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAdminReviewsTable() {
+            const reviews = getReviews();
+            const tbody = document.getElementById('adminReviewsTable');
+            tbody.innerHTML = reviews.map(review => `
+                <tr class="table-row border-b border-gray-100">
+                    <td class="px-6 py-4 font-medium text-dark">${review.customer}</td>
+                    <td class="px-6 py-4">
+                        <div class="testimonial-stars">
+                            ${'<i class="fas fa-star"></i>'.repeat(review.rating)}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-gray-600 max-w-md truncate">${review.text}</td>
+                    <td class="px-6 py-4">
+                        <button onclick="editReview(${review.id})" class="text-blue-600 hover:text-blue-800 mr-3">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteReview(${review.id})" class="text-red-600 hover:text-red-800">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateDashboard() {
+            const menuItems = getMenuItems();
+            const reviews = getReviews();
+            const businessInfo = getBusinessInfo();
+            
+            document.getElementById('dashMenuCount').textContent = menuItems.length;
+            document.getElementById('dashReviewsCount').textContent = reviews.length;
+            
+            const prices = menuItems.map(item => item.price);
+            const minPrice = Math.min(...prices);
+            const maxPrice = Math.max(...prices);
+            document.getElementById('dashPriceRange').textContent = `₹${minPrice}-₹${maxPrice}`;
+            
+            document.getElementById('dashYears').textContent = businessInfo.years;
+        }
+
+        function loadBusinessForm() {
+            const info = getBusinessInfo();
+            document.getElementById('bizName').value = info.name;
+            document.getElementById('bizTagline').value = info.tagline;
+            document.getElementById('bizOwner').value = info.owner;
+            document.getElementById('bizPhone').value = info.phone;
+            document.getElementById('bizEmail').value = info.email;
+            document.getElementById('bizLocation').value = info.location;
+            document.getElementById('bizHours').value = info.hours;
+            document.getElementById('bizYears').value = info.years;
+            document.getElementById('bizGmap').value = info.gmap || 'https://maps.app.goo.gl/K4u7te89TKCpcmRz7?g_st=aw';
+            document.getElementById('bizZomato').value = info.zomato || 'https://zomato.onelink.me/xqzv/3qo32x6z';
+            document.getElementById('bizAboutTitle').value = info.aboutTitle || '4 Years of Excellence';
+            document.getElementById('bizAboutSubtitle').value = info.aboutSubtitle || 'Serving the best rolls in Hindmotor since 2022';
+            document.getElementById('bizAboutPara1').value = info.aboutPara1 || 'Welcome to The Rolls, Hindmotor\'s premier destination for authentic, delicious rolls. Owned by Sreejoy, we\'ve been serving the community with passion and dedication for 4 years.';
+            document.getElementById('bizAboutPara2').value = info.aboutPara2 || 'Our distinctive fact? Best rolls in the area, with genuine customer reviews written by customers at the restaurant. Every roll is made with fresh ingredients and love, ensuring you get the best taste experience every time.';
+        }
+
+        // Modal Functions
+        function showMenuModal() {
+            renderFullMenu();
+            document.getElementById('menuModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenuModal() {
+            document.getElementById('menuModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeMenuItemModal() {
+            document.getElementById('menuItemModal').classList.remove('active');
+            document.getElementById('menuItemForm').reset();
+            document.getElementById('menuItemId').value = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').classList.remove('active');
+            document.getElementById('reviewForm').reset();
+            document.getElementById('reviewId').value = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Admin Functions
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+            
+            // Simple password check (in production, use proper authentication)
+            if (password === 'admin123' || password === 'therolls2026') {
+                sessionStorage.setItem('isAdmin', 'true');
+                closeAdminLogin();
+                showAdminPanel();
+            } else {
+                alert('Incorrect password!');
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('adminPanel').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('backToAdminBtn').style.display = 'none';
+            
+            renderAdminMenuTable();
+            renderAdminReviewsTable();
+            loadBusinessForm();
+            updateDashboard();
+        }
+
+        function previewPublicSite() {
+            // Temporarily hide admin panel to see public site
+            document.getElementById('adminPanel').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            // Show back to admin button
+            document.getElementById('backToAdminBtn').style.display = 'flex';
+            // Reload to show updated public view
+            location.reload();
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('isAdmin');
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('backToAdminBtn').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            // Reload to show updated public view
+            location.reload();
+        }
+
+        function showAdminSection(section) {
+            document.querySelectorAll('.admin-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`admin-${section}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.admin-nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`nav-${section}`).classList.add('active');
+            
+            if (section === 'menu') renderAdminMenuTable();
+            if (section === 'reviews') renderAdminReviewsTable();
+            if (section === 'dashboard') updateDashboard();
+            if (section === 'business') loadBusinessForm();
+        }
+
+        // Menu Item CRUD
+        function showAddMenuItem() {
+            document.getElementById('menuItemModalTitle').textContent = 'Add Menu Item';
+            document.getElementById('menuItemId').value = '';
+            document.getElementById('menuItemForm').reset();
+            document.getElementById('menuItemModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function editMenuItem(id) {
+            const menuItems = getMenuItems();
+            const item = menuItems.find(i => i.id === id);
+            
+            if (item) {
+                document.getElementById('menuItemModalTitle').textContent = 'Edit Menu Item';
+                document.getElementById('menuItemId').value = item.id;
+                document.getElementById('menuItemName').value = item.name;
+                document.getElementById('menuItemPrice').value = item.price;
+                document.getElementById('menuItemImage').value = item.image;
+                document.getElementById('menuItemModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function handleMenuItemSubmit(event) {
+            event.preventDefault();
+            
+            const id = document.getElementById('menuItemId').value;
+            const name = document.getElementById('menuItemName').value;
+            const price = parseInt(document.getElementById('menuItemPrice').value);
+            const image = document.getElementById('menuItemImage').value;
+            
+            let menuItems = getMenuItems();
+            
+            if (id) {
+                // Edit existing
+                const index = menuItems.findIndex(i => i.id == id);
+                if (index !== -1) {
+                    menuItems[index] = { id: parseInt(id), name, price, image };
+                }
+            } else {
+                // Add new
+                const newId = Math.max(...menuItems.map(i => i.id), 0) + 1;
+                menuItems.push({ id: newId, name, price, image });
+            }
+            
+            saveMenuItems(menuItems);
+            closeMenuItemModal();
+            renderAdminMenuTable();
+            renderFeaturedMenu();
+            updateDashboard();
+            
+            alert('Menu item saved successfully!\n\nClick "Preview Public Site" or "Logout" to see changes on the public website.');
+        }
+
+        function deleteMenuItem(id) {
+            if (confirm('Are you sure you want to delete this menu item?')) {
+                let menuItems = getMenuItems();
+                menuItems = menuItems.filter(i => i.id !== id);
+                saveMenuItems(menuItems);
+                renderAdminMenuTable();
+                renderFeaturedMenu();
+                updateDashboard();
+            }
+        }
+
+        // Review CRUD
+        function showAddReview() {
+            document.getElementById('reviewModalTitle').textContent = 'Add Review';
+            document.getElementById('reviewId').value = '';
+            document.getElementById('reviewForm').reset();
+            document.getElementById('reviewModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function editReview(id) {
+            const reviews = getReviews();
+            const review = reviews.find(r => r.id === id);
+            
+            if (review) {
+                document.getElementById('reviewModalTitle').textContent = 'Edit Review';
+                document.getElementById('reviewId').value = review.id;
+                document.getElementById('reviewCustomer').value = review.customer;
+                document.getElementById('reviewRating').value = review.rating;
+                document.getElementById('reviewText').value = review.text;
+                document.getElementById('reviewModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function handleReviewSubmit(event) {
+            event.preventDefault();
+            
+            const id = document.getElementById('reviewId').value;
+            const customer = document.getElementById('reviewCustomer').value;
+            const rating = parseInt(document.getElementById('reviewRating').value);
+            const text = document.getElementById('reviewText').value;
+            
+            let reviews = getReviews();
+            
+            if (id) {
+                // Edit existing
+                const index = reviews.findIndex(r => r.id == id);
+                if (index !== -1) {
+                    reviews[index] = { id: parseInt(id), customer, rating, text };
+                }
+            } else {
+                // Add new
+                const newId = Math.max(...reviews.map(r => r.id), 0) + 1;
+                reviews.push({ id: newId, customer, rating, text });
+            }
+            
+            saveReviews(reviews);
+            closeReviewModal();
+            renderAdminReviewsTable();
+            updateDashboard();
+            
+            alert('Review saved successfully!\n\nClick "Preview Public Site" or "Logout" to see changes on the public website.');
+        }
+
+        function deleteReview(id) {
+            if (confirm('Are you sure you want to delete this review?')) {
+                let reviews = getReviews();
+                reviews = reviews.filter(r => r.id !== id);
+                saveReviews(reviews);
+                renderAdminReviewsTable();
+                renderReviews();
+                updateDashboard();
+            }
+        }
+
+        // Business Info Update
+        function updateBusinessInfo(event) {
+            event.preventDefault();
+            
+            const info = {
+                name: document.getElementById('bizName').value,
+                tagline: document.getElementById('bizTagline').value,
+                owner: document.getElementById('bizOwner').value,
+                phone: document.getElementById('bizPhone').value,
+                email: document.getElementById('bizEmail').value,
+                location: document.getElementById('bizLocation').value,
+                hours: document.getElementById('bizHours').value,
+                years: parseInt(document.getElementById('bizYears').value),
+                gmap: document.getElementById('bizGmap').value,
+                zomato: document.getElementById('bizZomato').value,
+                aboutTitle: document.getElementById('bizAboutTitle').value,
+                aboutSubtitle: document.getElementById('bizAboutSubtitle').value,
+                aboutPara1: document.getElementById('bizAboutPara1').value,
+                aboutPara2: document.getElementById('bizAboutPara2').value
+            };
+            
+            saveBusinessInfo(info);
+            updateDashboard();
+            
+            alert('Business information updated successfully!\n\nClick "Preview Public Site" or "Logout" to see changes on the public website.');
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Check Admin Session on Load
+        function checkAdminSession() {
+            if (sessionStorage.getItem('isAdmin') === 'true') {
+                // Show back to admin button on public site
+                document.getElementById('backToAdminBtn').style.display = 'flex';
+            }
+        }
+        
+        // Return to Admin Panel from public site
+        function returnToAdmin() {
+            document.getElementById('adminPanel').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('backToAdminBtn').style.display = 'none';
+        }
+
+        // Load Business Info into Public Site
+        function loadPublicBusinessInfo() {
+            const info = getBusinessInfo();
+            
+            // Update navigation
+            document.querySelector('nav h1').textContent = info.name;
+            document.querySelector('nav p').textContent = info.tagline;
+            
+            // Update contact section
+            document.getElementById('contactLocation').textContent = info.location;
+            document.getElementById('contactHours').textContent = info.hours || '4pm-10pm';
+            document.getElementById('contactGmap').href = info.gmap || 'https://maps.app.goo.gl/K4u7te89TKCpcmRz7?g_st=aw';
+            
+            // Update footer links
+            document.getElementById('footerGmap').href = info.gmap || 'https://maps.app.goo.gl/K4u7te89TKCpcmRz7?g_st=aw';
+            document.getElementById('footerZomato').href = info.zomato || 'https://zomato.onelink.me/xqzv/3qo32x6z';
+            
+            // Update hero Zomato link
+            document.getElementById('heroZomato').href = info.zomato || 'https://zomato.onelink.me/xqzv/3qo32x6z';
+            
+            // Update About Us section
+            document.getElementById('aboutTitle').textContent = info.aboutTitle || '4 Years of Excellence';
+            document.getElementById('aboutSubtitle').textContent = info.aboutSubtitle || 'Serving the best rolls in Hindmotor since 2022';
+            document.getElementById('aboutPara1').innerHTML = 'Welcome to <strong>The Rolls</strong>, Hindmotor\'s premier destination for authentic, delicious rolls. Owned by <strong>' + (info.owner || 'Sreejoy') + '</strong>, we\'ve been serving the community with passion and dedication for ' + (info.years || 4) + ' years.';
+            document.getElementById('aboutPara2').innerHTML = info.aboutPara2 || 'Our distinctive fact? Best rolls in the area, with genuine customer reviews written by customers at the restaurant. Every roll is made with fresh ingredients and love, ensuring you get the best taste experience every time.';
+            document.getElementById('aboutYearsStat').textContent = (info.years || 4) + '+';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initData();
+            renderFeaturedMenu();
+            renderReviews();
+            checkAdminSession();
+            loadPublicBusinessInfo();
+            
+            // Close modals on outside click
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
